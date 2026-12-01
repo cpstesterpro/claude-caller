@@ -23,6 +23,7 @@ import java.net.URL;
 public class PollService extends Service {
     public static final String CH_RUN = "running", CH_CALL = "calls";
     public static final int RUN_ID = 1, CALL_ID = 2;
+    public static final String CALL_URL = "https://claude.ai/artifact/YB4EkM2wD5cTPwbdaCxW8r";
     private static final long EVERY_MS = 60000;
     private HandlerThread thread;
     private Handler handler;
@@ -103,7 +104,7 @@ public class PollService extends Service {
             String last = p.getString("lastId", null);
             p.edit().putString("etag", con.getHeaderField("ETag")).putString("lastId", id).apply();
             if (last != null && !last.equals(id)) {
-                ring(this, j.optString("message", "Claude needs you"), j.optString("url", "https://claude.ai"));
+                ring(this, j.optString("message", "Claude needs you"), j.optString("url", CALL_URL));
             }
         } catch (Exception ignored) {
         } finally {

@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         status.setPadding(0, pad / 2, 0, pad);
         root.addView(status);
 
-        root.addView(btn("Test ring now", v -> PollService.ring(this, "This is a test call", "https://claude.ai")));
+        root.addView(btn("Test ring now", v -> PollService.ring(this, "This is a test call", PollService.CALL_URL)));
         root.addView(btn("Stop phone killing the app (battery)", v -> battery()));
         root.addView(btn("Open app settings", v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())))));
 

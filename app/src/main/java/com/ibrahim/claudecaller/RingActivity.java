@@ -14,7 +14,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public class RingActivity extends Activity {
-    private String url = "https://claude.ai";
+    private String url = PollService.CALL_URL;
+    private String msg = "";
 
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
@@ -30,6 +31,7 @@ public class RingActivity extends Activity {
     private void handle(Intent i) {
         String act = i.getStringExtra("act");
         if (i.getStringExtra("url") != null) url = i.getStringExtra("url");
+        if (i.getStringExtra("msg") != null) msg = i.getStringExtra("msg");
         if ("answer".equals(act)) { answer(); return; }
         if ("decline".equals(act)) { Ringer.stop(this); finish(); return; }
         build(i.getStringExtra("msg"));
@@ -107,6 +109,11 @@ public class RingActivity extends Activity {
 
     private void answer() {
         Ringer.stop(this);
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("Claude", msg));
+            android.widget.Toast.makeText(this, "Claude asked: " + msg, android.widget.Toast.LENGTH_LONG).show();
+        } catch (Exception ignored) {}
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Exception ignored) {}
