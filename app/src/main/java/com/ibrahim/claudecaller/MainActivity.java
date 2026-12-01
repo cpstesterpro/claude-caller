@@ -44,6 +44,20 @@ public class MainActivity extends Activity {
         status.setPadding(0, pad / 2, 0, pad);
         root.addView(status);
 
+        Button call = btn("📞  Call Claude", v -> {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PollService.CALL_URL))); } catch (Exception ignored) {}
+        });
+        call.setTextSize(20);
+        call.setTextColor(Color.WHITE);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Color.parseColor("#1fa35a"));
+        g.setCornerRadius(pad);
+        call.setBackground(g);
+        call.setMinHeight(pad * 3);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(0, 0, 0, pad);
+        call.setLayoutParams(cl);
+        root.addView(call);
         root.addView(btn("Test ring now", v -> PollService.ring(this, "This is a test call", PollService.CALL_URL)));
         root.addView(btn("Stop phone killing the app (battery)", v -> battery()));
         root.addView(btn("Open app settings", v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())))));
