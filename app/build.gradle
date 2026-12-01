@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+def repo = System.getenv("GITHUB_REPOSITORY") ?: "owner/claude-caller"
+android {
+    namespace 'com.ibrahim.claudecaller'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.ibrahim.claudecaller"
+        minSdk 24
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "REPO", "\"${repo}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
